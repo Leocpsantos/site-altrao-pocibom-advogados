@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- fonte da marca Atalho IA, só com as letras do crédito do rodapé (arquivo mínimo) -->
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=atalhoIA&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=202611270014" />
+  <link rel="stylesheet" href="assets/css/style.css?v=202612101957" />
   <!-- sem JavaScript: remove a tela de carregamento e mostra todo o conteúdo -->
   <noscript><style>
     .preloader, .cursor { display: none !important; }
@@ -72,6 +72,30 @@
   <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <!-- Balança de fundo: acompanha a rolagem e se equilibra até as Dúvidas -->
+  <div class="balanca" aria-hidden="true">
+    <svg viewBox="0 0 640 800" focusable="false">
+      <g class="balanca__espada">
+        <circle cx="320" cy="62" r="17" />
+        <path d="M312 79v34M328 79v34" />
+        <path d="M262 122q29-15 58-9q29-6 58 9q-29 15-58 9q-29 6-58-9Z" />
+        <path d="M308 133V690L320 752L332 690V133" />
+        <path d="M320 150V700" />
+      </g>
+      <g class="balanca__trave">
+        <path d="M320 168C250 162 170 176 110 226C172 194 250 190 320 198C390 190 468 194 530 226C470 176 390 162 320 168Z" />
+        <circle cx="320" cy="183" r="7" />
+      </g>
+      <g class="balanca__prato">
+        <path d="M0 0L-78 214M0 0L78 214M0 0V214" />
+        <path d="M-92 214H92C76 262 38 276 0 276S-76 262-92 214Z" />
+      </g>
+      <g class="balanca__prato">
+        <path d="M0 0L-78 214M0 0L78 214M0 0V214" />
+        <path d="M-92 214H92C76 262 38 276 0 276S-76 262-92 214Z" />
+      </g>
+    </svg>
+  </div>
   <canvas class="bg3d" aria-hidden="true"></canvas>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -617,6 +641,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=202611270014" defer></script>
+  <script src="assets/js/main.js?v=202612101957" defer></script>
 </body>
 </html>

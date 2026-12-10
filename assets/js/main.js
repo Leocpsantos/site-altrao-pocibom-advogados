@@ -169,6 +169,75 @@
     for (let n = el; n; n = n.offsetParent) t += n.offsetTop;
     return t;
   };
+  /* ---------- Balança de fundo ----------
+     Cada seção define o lado (x, em fração da largura), a altura (y) e o brilho (op).
+     A troca de lado acontece com a balança apagada, na passagem entre seções. */
+  const balanca = $('.balanca');
+  const balTrave = $('.balanca__trave');
+  const balPratos = $$('.balanca__prato');
+  const BAL_CENAS = [
+    { sel: '.hero', x: .5, y: .5, op: 0 },
+    { sel: '.marquee', x: .5, y: .5, op: 0 },
+    { sel: '#escritorio', x: .78, y: .54, op: .09 },
+    { sel: '#areas', x: .78, y: .52, op: .12, ate: .3 }, // só no título: some antes dos cards
+    { sel: '.quote', x: .5, y: .5, op: 0 }, // já tem as letras gigantes ao fundo
+    { sel: '#metodo', x: .25, y: .58, op: .11 },
+    { sel: '#socios', x: .5, y: .5, op: .05 },
+    { sel: '#duvidas', x: .25, y: .8, op: .15 }, // abaixo do texto; aqui ela se nivela
+    { sel: '#contato', x: .5, y: .5, op: 0 }, // o painel cobre o fundo
+    { sel: '.footer', x: .5, y: .5, op: 0 },
+  ];
+  const BAL_INCL = 9; // graus no começo da página; zero no meio das Dúvidas
+  const bal = { cenas: [], w: 0, h: 0, ini: 0, fim: 1, mobile: false, op: null, tf: '', ang: null };
+  const suave = (v) => { const t = Math.min(Math.max(v, 0), 1); return t * t * (3 - 2 * t); };
+  const medeBalanca = () => {
+    if (!balanca) return;
+    bal.w = balanca.offsetWidth; bal.h = balanca.offsetHeight;
+    bal.mobile = window.innerWidth < 768;
+    bal.cenas = BAL_CENAS.map((c) => {
+      const el = $(c.sel), top = el ? pageTop(el) : 0;
+      return { ...c, top, alt: el ? el.offsetHeight : 0 };
+    }).filter((c) => c.alt);
+    const de = (sel) => bal.cenas.find((c) => c.sel === sel);
+    bal.ini = de('#escritorio') ? de('#escritorio').top : 0;
+    bal.fim = de('#duvidas') ? de('#duvidas').top + de('#duvidas').alt * .5 : maxScroll;
+  };
+  const moveBalanca = (y, vh) => {
+    if (!balanca || !bal.cenas.length) return;
+    const meio = y + vh / 2;
+    const c = bal.cenas.find((s) => meio < s.top + s.alt) || bal.cenas[bal.cenas.length - 1];
+    const base = c.top + c.alt * (c.ate || 1);
+    const passagem = vh * .3;
+    let op = c.op * suave((meio - c.top) / passagem) * suave((base - meio) / passagem);
+    if (bal.mobile) op *= .65;
+    op = Math.round(op * 1000) / 1000;
+    if (op !== bal.op) {
+      balanca.style.opacity = op;
+      balanca.style.visibility = op ? 'visible' : 'hidden';
+      bal.op = op;
+    }
+    if (!op) return;
+    const centrada = bal.mobile || reduceMotion;
+    const deriva = reduceMotion ? 0 : ((meio - c.top) / c.alt - .5) * -vh * .12;
+    const px = Math.round((centrada ? .5 : c.x) * document.documentElement.clientWidth - bal.w / 2);
+    const py = Math.round(((centrada ? .5 : c.y) * vh - bal.h / 2 + deriva) * 10) / 10;
+    const tf = `translate3d(${px}px, ${py}px, 0)`;
+    if (tf !== bal.tf) { balanca.style.transform = tf; bal.tf = tf; }
+    // passos de 0,1 grau: o desenho só é refeito dezenas de vezes na página inteira
+    const p = suave((meio - bal.ini) / (bal.fim - bal.ini));
+    const ang = reduceMotion ? 0 : Math.round(BAL_INCL * (1 - p) * 10) / 10;
+    if (ang !== bal.ang) {
+      balTrave.setAttribute('transform', `rotate(${ang} 320 183)`);
+      const r = ang * Math.PI / 180, cos = Math.cos(r), sen = Math.sin(r);
+      // pratos pendurados nas pontas da trave, sempre na vertical
+      [-210, 210].forEach((dx, i) => {
+        const gx = 320 + dx * cos - 43 * sen, gy = 183 + dx * sen + 43 * cos;
+        balPratos[i].setAttribute('transform', `translate(${gx.toFixed(2)} ${gy.toFixed(2)})`);
+      });
+      bal.ang = ang;
+    }
+  };
+
   // cache de medidas: lido só em resize/load/fonts, nunca dentro do scroll
   let maxScroll = 0, tlTop = 0, tlH = 1, stepTops = [], pxData = [], pxxData = [];
   const measure = () => {
@@ -179,6 +248,7 @@
     }
     pxData = parallaxEls.map((el) => ({ el, center: pageTop(el) + el.offsetHeight / 2, speed: +el.dataset.speed, last: null }));
     pxxData = parallaxX.map((el) => ({ el, top: pageTop(el.parentElement), speed: +el.dataset.speed, last: null }));
+    medeBalanca();
   };
   // estado anterior: só escreve no DOM quando o valor muda
   const st = { prog: null, scrolled: null, shown: null, hidden: null, fill: null, steps: [] };
@@ -220,6 +290,8 @@
         if (v !== d.last) { d.el.style.transform = `translate3d(${v}px, 0, 0)`; d.last = v; }
       }
     }
+
+    moveBalanca(y, vh);
 
     if (timeline) {
       if (tl !== st.fill) { fill.style.transform = `scaleY(${tl})`; st.fill = tl; }
