@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- fonte da marca Atalho IA, só com as letras do crédito do rodapé (arquivo mínimo) -->
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=atalhoIA&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=202612101957" />
+  <link rel="stylesheet" href="assets/css/style.css?v=202612190026" />
   <!-- sem JavaScript: remove a tela de carregamento e mostra todo o conteúdo -->
   <noscript><style>
     .preloader, .cursor { display: none !important; }
@@ -153,7 +153,6 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
       <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
       <div class="container hero__grid">
         <div class="hero__content">
@@ -177,14 +176,19 @@
 
         <div class="hero__emblem" data-tilt>
           <div class="emblem">
-            <div class="emblem__ring emblem__ring--1"></div>
-            <div class="emblem__ring emblem__ring--2"></div>
-            <svg class="emblem__text" viewBox="0 0 300 300" aria-hidden="true">
-              <defs><path id="circlePath" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
-              <text><textPath href="#circlePath" textLength="796" lengthAdjust="spacing">ÉTICA · TÉCNICA · COMPROMISSO · TRANSPARÊNCIA · JUSTIÇA · </textPath></text>
-            </svg>
-            <img src="assets/img/logo-ap.png" alt="Monograma AP — Altrão & Pocibom" class="emblem__logo" />
-            <span class="emblem__shine" aria-hidden="true"></span>
+            <div class="emblem__float">
+              <div class="emblem__ring emblem__ring--2"></div>
+              <i class="orbit orbit--a"></i><i class="orbit orbit--b"></i><i class="orbit orbit--c"></i>
+              <svg class="emblem__text" viewBox="0 0 300 300" aria-hidden="true">
+                <defs><path id="circlePath" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+                <text><textPath href="#circlePath" textLength="796" lengthAdjust="spacing">ÉTICA · TÉCNICA · COMPROMISSO · TRANSPARÊNCIA · JUSTIÇA · </textPath></text>
+              </svg>
+              <div class="emblem__stack">
+                <img src="assets/img/logo-ap.png" alt="Monograma AP — Altrão &amp; Pocibom" class="emblem__logo" width="708" height="402" />
+                <span class="emblem__glare" aria-hidden="true"><i></i></span>
+              </div>
+              <div class="emblem__dust" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -641,6 +645,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=202612101957" defer></script>
+  <script src="assets/js/main.js?v=202612190026" defer></script>
 </body>
 </html>

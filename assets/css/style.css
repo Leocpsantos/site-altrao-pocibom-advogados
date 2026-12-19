@@ -665,3 +665,64 @@ body.loaded .preloader { clip-path: inset(0 0 100% 0); visibility: hidden; }
   html { scroll-behavior: auto; }
   .reveal-up, .reveal-clip, .reveal-words .word > span, .split .char, .hero__emblem { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
+
+/* =========================================================
+   EMBLEMA 3D EM CAMADAS (teste)
+   monograma extrudado (pilha de camadas), anéis em órbita, brilho que segue o mouse
+   ========================================================= */
+.emblem { --d: 24px; }
+.emblem__float { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; }
+.loaded .emblem__float { animation: emblemIntro 2.2s var(--ease-out) .5s both, emblemSway 11s ease-in-out 2.7s infinite; }
+@keyframes emblemIntro { from { transform: rotateY(-150deg) rotateX(12deg) scale(.7); } to { transform: rotateY(0) rotateX(0) scale(1); } }
+@keyframes emblemSway { 0%, 100% { transform: rotateY(-7deg) rotateX(2deg); } 50% { transform: rotateY(7deg) rotateX(-2deg) translateY(-6px); } }
+.emblem__ring--1 { display: none; }
+.emblem__ring--2 { transform: translateZ(calc(var(--d) * -3)); }
+.emblem__text { transform: translateZ(calc(var(--d) * -1.6)); animation-duration: 70s; opacity: .85; }
+.emblem__stack { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; }
+.emblem__stack > * { grid-area: 1 / 1; width: 58%; height: auto; }
+.emblem__layer { transform: translateZ(calc(var(--d) * var(--k))); filter: brightness(var(--b)) saturate(1.15); pointer-events: none; }
+.emblem__layer--shadow { filter: brightness(0) blur(10px); opacity: .55; transform: translateZ(calc(var(--d) * -2.2)) scale(1.05); }
+.emblem__logo { transform: translateZ(var(--d)); filter: drop-shadow(0 0 26px rgba(212, 175, 95, .22)); }
+.emblem__glare {
+  aspect-ratio: 708 / 402; pointer-events: none; transform: translateZ(calc(var(--d) + 1px)); opacity: .8;
+  -webkit-mask: url("../img/logo-ap.png") center / contain no-repeat; mask: url("../img/logo-ap.png") center / contain no-repeat;
+  overflow: hidden; background: radial-gradient(circle at var(--gx, 40%) var(--gy, 25%), rgba(255, 248, 220, .75), transparent 42%);
+}
+/* clarão que atravessa as letras: só transform (compositor), sem repintar a máscara a cada quadro */
+.emblem__glare i { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; transform: translateX(-120%); will-change: transform;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .85) 50%, transparent); animation: glint 7s ease-in-out 3s infinite; }
+@keyframes glint { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(330%); } }
+
+/* anéis em órbita (armilar) */
+.orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(212, 175, 95, .3); pointer-events: none; transform-style: preserve-3d; }
+.orbit::before { content: ""; position: absolute; top: -3.5px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 10px 3px rgba(241, 220, 156, .55); }
+.orbit--a { inset: 1%; animation: orbitA 28s linear infinite; }
+.orbit--b { inset: 8%; border-color: rgba(212, 175, 95, .2); animation: orbitB 38s linear infinite reverse; }
+.orbit--c { inset: 16%; border-color: rgba(212, 175, 95, .16); animation: orbitC 46s linear infinite; }
+@keyframes orbitA { from { transform: rotateX(74deg) rotateZ(0); } to { transform: rotateX(74deg) rotateZ(360deg); } }
+@keyframes orbitB { from { transform: rotateY(72deg) rotateZ(0); } to { transform: rotateY(72deg) rotateZ(360deg); } }
+@keyframes orbitC { from { transform: rotateX(58deg) rotateY(38deg) rotateZ(0); } to { transform: rotateX(58deg) rotateY(38deg) rotateZ(360deg); } }
+
+/* poeira dourada flutuando em profundidade */
+.emblem__dust { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.emblem__dust i { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); border-radius: 50%; background: var(--gold-2); opacity: var(--o); box-shadow: 0 0 8px 2px rgba(241, 220, 156, .45);
+  transform: translate3d(var(--x), var(--y), var(--z)); animation: dustFloat var(--dur) ease-in-out var(--t) infinite alternate; }
+@keyframes dustFloat { from { translate: 0 0; } to { translate: 6px -18px; } }
+
+@media (max-width: 900px) { .emblem { --d: 15px; } .orbit::before { width: 6px; height: 6px; top: -3px; left: calc(50% - 3px); } }
+/* versão leve (celular / sem mouse): menos camadas e sem os efeitos mais caros */
+.emblem--leve .orbit--c, .emblem--leve .emblem__glare i { display: none; }
+.emblem--leve .orbit::before { box-shadow: 0 0 6px 2px rgba(241, 220, 156, .5); }
+.emblem--leve .emblem__dust i { box-shadow: none; }
+.emblem--leve .emblem__logo { filter: none; }
+.emblem--leve .emblem__layer--shadow { filter: brightness(0); opacity: .35; }
+@media (prefers-reduced-motion: reduce) {
+  .emblem__float { animation: none !important; transform: rotateY(-8deg) rotateX(3deg); }
+  .orbit, .emblem__glare i, .emblem__dust i { animation: none !important; }
+}
+
+/* telas médias (tablet paisagem / notebook pequeno): o título não pode quebrar o ponto sozinho na linha de baixo */
+@media (min-width: 901px) and (max-width: 1180px) { .hero__title { font-size: clamp(44px, 5.6vw, 66px); } }
+
+/* celulares estreitos: o texto do topo do início cabe em uma linha */
+@media (max-width: 400px) { .eyebrow { gap: 10px; letter-spacing: .26em; } .eyebrow__line { width: 28px; } }

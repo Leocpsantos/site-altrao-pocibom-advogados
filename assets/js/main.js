@@ -391,34 +391,66 @@
     });
   }
 
-  /* ---------- Emblem 3D tilt ---------- */
+  /* ---------- Emblema 3D em camadas ---------- */
   const tiltWrap = $('[data-tilt]');
-  if (tiltWrap && finePointer && !reduceMotion) {
+  if (tiltWrap) {
     const emblem = $('.emblem', tiltWrap);
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    window.addEventListener('mousemove', (e) => {
-      tx = (e.clientX / innerWidth - 0.5) * 2;
-      ty = (e.clientY / innerHeight - 0.5) * 2;
-    }, { passive: true });
-    // loop só roda com o hero visível e enquanto o valor ainda converge
-    let tiltRaf = 0, heroVisible = true;
-    const loopTilt = () => {
-      // antes do 'loaded' não converge: mantém o loop vivo até o preloader sair
-      if (!document.body.classList.contains('loaded')) { tiltRaf = requestAnimationFrame(loopTilt); return; }
-      cx = lerp(cx, tx, 0.06); cy = lerp(cy, ty, 0.06);
-      {
-        emblem.style.transform = `rotateY(${cx * 14}deg) rotateX(${-cy * 14}deg)`;
-        emblem.style.setProperty('--mx', `${50 + cx * 30}%`);
-        emblem.style.setProperty('--my', `${35 + cy * 30}%`);
-      }
-      if (!heroVisible || (Math.abs(cx - tx) < 0.001 && Math.abs(cy - ty) < 0.001)) { tiltRaf = 0; return; }
-      tiltRaf = requestAnimationFrame(loopTilt);
-    };
-    const startTilt = () => { if (!tiltRaf && heroVisible) tiltRaf = requestAnimationFrame(loopTilt); };
-    window.addEventListener('mousemove', startTilt, { passive: true });
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) startTilt(); }).observe(tiltWrap);
-    startTiltHook = startTilt;
-    startTilt();
+    const stack = $('.emblem__stack', tiltWrap);
+    const front = $('.emblem__logo', stack);
+    const dust = $('.emblem__dust', tiltWrap);
+
+    // celular / sem mouse: versão leve (menos camadas, menos poeira, sem o clarão)
+    const leve = !finePointer || window.innerWidth < 900;
+    emblem.classList.toggle('emblem--leve', leve);
+    // extrusão: pilha de cópias do monograma, das escuras (fundo) às claras (frente)
+    const N = leve ? 6 : 14, frag = document.createDocumentFragment();
+    const sombra = front.cloneNode();
+    sombra.className = 'emblem__layer emblem__layer--shadow'; sombra.alt = ''; sombra.setAttribute('aria-hidden', 'true');
+    frag.appendChild(sombra);
+    for (let i = 0; i < N; i++) {
+      const t = i / N, l = front.cloneNode();
+      l.className = 'emblem__layer'; l.alt = ''; l.setAttribute('aria-hidden', 'true');
+      l.style.setProperty('--k', (-1 + t).toFixed(3));
+      l.style.setProperty('--b', (0.16 + 0.5 * t).toFixed(2));
+      frag.appendChild(l);
+    }
+    stack.insertBefore(frag, front);
+
+    // poeira dourada: posições fixas (sorteadas uma vez) espalhadas em volta do monograma
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const nDust = leve ? 6 : 14;
+    for (let i = 0; i < nDust; i++) {
+      const ang = rnd(0, Math.PI * 2), r = rnd(38, 54); // % da largura
+      const el = document.createElement('i');
+      const w = emblem.offsetWidth || 440;
+      el.style.cssText = `--x:${(Math.cos(ang) * r * w / 100).toFixed(0)}px;--y:${(Math.sin(ang) * r * w / 100 * .9).toFixed(0)}px;--z:${rnd(-90, 110).toFixed(0)}px;` +
+        `--s:${rnd(2, 4.2).toFixed(1)}px;--o:${rnd(.35, .9).toFixed(2)};--dur:${rnd(5, 9).toFixed(1)}s;--t:${(-rnd(0, 8)).toFixed(1)}s`;
+      dust.appendChild(el);
+    }
+
+    // inclinação pelo mouse (só desktop): o brilho do monograma acompanha
+    if (finePointer && !reduceMotion) {
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      window.addEventListener('mousemove', (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2;
+        ty = (e.clientY / innerHeight - 0.5) * 2;
+      }, { passive: true });
+      let tiltRaf = 0, heroVisible = true;
+      const loopTilt = () => {
+        if (!document.body.classList.contains('loaded')) { tiltRaf = requestAnimationFrame(loopTilt); return; }
+        cx = lerp(cx, tx, 0.07); cy = lerp(cy, ty, 0.07);
+        emblem.style.transform = `rotateY(${(cx * 24).toFixed(2)}deg) rotateX(${(-cy * 18).toFixed(2)}deg)`;
+        emblem.style.setProperty('--gx', `${(50 + cx * 38).toFixed(1)}%`);
+        emblem.style.setProperty('--gy', `${(30 + cy * 38).toFixed(1)}%`);
+        if (!heroVisible || (Math.abs(cx - tx) < 0.001 && Math.abs(cy - ty) < 0.001)) { tiltRaf = 0; return; }
+        tiltRaf = requestAnimationFrame(loopTilt);
+      };
+      const startTilt = () => { if (!tiltRaf && heroVisible) tiltRaf = requestAnimationFrame(loopTilt); };
+      window.addEventListener('mousemove', startTilt, { passive: true });
+      new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) startTilt(); }).observe(tiltWrap);
+      startTiltHook = startTilt;
+      startTilt();
+    }
   }
 
   /* ---------- Soft tilt on lawyer cards ---------- */
