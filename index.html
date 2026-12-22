@@ -6,8 +6,8 @@
   <title>Altrão &amp; Pocibom | Advogados Associados · Lucélia/SP · Atuação em todo o Brasil</title>
   <meta name="description" content="Altrão & Pocibom Advogados Associados — escritório sediado em Lucélia/SP com atuação em todo o Brasil. Cível, Família, Trabalhista, Previdenciário, Consumidor, Imobiliário e Direito Médico e da Saúde para clínicas médicas e odontológicas." />
   <meta name="theme-color" content="#0b0a09" />
-  <link rel="icon" type="image/png" href="assets/img/logo-ap.png" />
-  <link rel="apple-touch-icon" href="assets/img/logo-ap.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -15,16 +15,23 @@
   <meta property="og:title" content="Altrão & Pocibom | Advogados Associados" />
   <meta property="og:description" content="Advocacia técnica, ética e próxima. Sede em Lucélia/SP, atuação em todo o Brasil." />
   <meta property="og:url" content="https://altraoepocibomadv.com.br/" />
-  <meta property="og:image" content="https://altraoepocibomadv.com.br/assets/img/logo-full.png" />
+  <meta property="og:image" content="https://altraoepocibomadv.com.br/assets/img/compartilhar.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Altrão &amp; Pocibom Advogados Associados. Lucélia/SP, atuação em todo o Brasil." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://altraoepocibomadv.com.br/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- fontes sem travar a primeira pintura: carregam em paralelo e entram antes de a tela de abertura sair (main.js) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" id="fontes" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <!-- fonte da marca Atalho IA, só com as letras do crédito do rodapé (arquivo mínimo) -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=atalhoIA&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=202612190026" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=atalhoIA&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="assets/css/style.css?v=202612221658" />
   <!-- sem JavaScript: remove a tela de carregamento e mostra todo o conteúdo -->
   <noscript><style>
     .preloader, .cursor { display: none !important; }
@@ -38,7 +45,8 @@
     "@type": "LegalService",
     "name": "Altrão & Pocibom Advogados Associados",
     "url": "https://altraoepocibomadv.com.br/",
-    "image": "https://altraoepocibomadv.com.br/assets/img/logo-full.png",
+    "image": "https://altraoepocibomadv.com.br/assets/img/compartilhar.jpg",
+    "logo": "https://altraoepocibomadv.com.br/assets/img/logo-full.png",
     "telephone": ["+55 18 99640-7956", "+55 18 99613-3361"],
     "address": {
       "@type": "PostalAddress",
@@ -62,7 +70,7 @@
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
-      <img class="preloader__logo" src="assets/img/logo-ap.png" alt="" />
+      <img class="preloader__logo" src="assets/img/logo-ap-400.webp" alt="" width="400" height="227" />
       <div class="preloader__bar"><span></span></div>
       <p class="preloader__text">Altrão &amp; Pocibom</p>
     </div>
@@ -104,7 +112,7 @@
   <header class="header" id="topo">
     <div class="container header__inner">
       <a href="#inicio" class="brand" aria-label="Altrão & Pocibom — início">
-        <img src="assets/img/logo-ap.png" alt="" class="brand__mark" />
+        <img src="assets/img/logo-ap-400.webp" alt="" class="brand__mark" width="400" height="227" />
         <span class="brand__text">
           <strong>Altrão &amp; Pocibom</strong>
           <small>Advogados Associados</small>
@@ -184,7 +192,7 @@
                 <text><textPath href="#circlePath" textLength="796" lengthAdjust="spacing">ÉTICA · TÉCNICA · COMPROMISSO · TRANSPARÊNCIA · JUSTIÇA · </textPath></text>
               </svg>
               <div class="emblem__stack">
-                <img src="assets/img/logo-ap.png" alt="Monograma AP — Altrão &amp; Pocibom" class="emblem__logo" width="708" height="402" />
+                <img src="assets/img/logo-ap.webp" srcset="assets/img/logo-ap-400.webp 400w, assets/img/logo-ap.webp 708w" sizes="(max-width: 900px) 130px, 256px" alt="Monograma AP — Altrão &amp; Pocibom" class="emblem__logo" width="708" height="402" fetchpriority="high" />
                 <span class="emblem__glare" aria-hidden="true"><i></i></span>
               </div>
               <div class="emblem__dust" aria-hidden="true"></div>
@@ -217,7 +225,7 @@
       <div class="container about__grid">
         <div class="about__visual reveal-clip">
           <div class="about__frame">
-            <img src="assets/img/logo-full.png" alt="Logotipo Altrão & Pocibom Advogados Associados" class="about__logo parallax" data-speed="-0.06" />
+            <img src="assets/img/logo-full.webp" srcset="assets/img/logo-full-560.webp 560w, assets/img/logo-full.webp 1035w" sizes="(max-width: 900px) 62vw, 420px" alt="Logotipo Altrão &amp; Pocibom Advogados Associados" class="about__logo parallax" data-speed="-0.06" width="1035" height="636" fetchpriority="low" decoding="async" />
             <div class="about__pattern" aria-hidden="true"></div>
           </div>
           <div class="about__badge">
@@ -421,8 +429,8 @@
         <div class="team__grid">
           <article class="lawyer reveal-up" data-tilt-soft>
             <div class="lawyer__portrait">
-              <img src="assets/img/socio-joao-altrao.jpg" alt="Dr. João Altrão, advogado sócio" class="lawyer__photo" width="800" height="1000" decoding="async" />
-              <img src="assets/img/logo-ap.png" alt="" class="lawyer__seal" />
+              <img src="assets/img/socio-joao-altrao.webp" srcset="assets/img/socio-joao-altrao-480.webp 480w, assets/img/socio-joao-altrao.webp 800w" sizes="(max-width: 640px) 92vw, 520px" alt="Dr. João Altrão, advogado sócio" class="lawyer__photo" width="800" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/img/logo-ap-400.webp" alt="" class="lawyer__seal" width="400" height="227" loading="lazy" decoding="async" />
               <span class="lawyer__corner lawyer__corner--tl"></span>
               <span class="lawyer__corner lawyer__corner--br"></span>
             </div>
@@ -442,8 +450,8 @@
 
           <article class="lawyer reveal-up" data-tilt-soft>
             <div class="lawyer__portrait">
-              <img src="assets/img/socio-joao-pocibom.jpg" alt="Dr. João Pocibom Neto, advogado sócio" class="lawyer__photo" width="800" height="1000" decoding="async" />
-              <img src="assets/img/logo-ap.png" alt="" class="lawyer__seal" />
+              <img src="assets/img/socio-joao-pocibom.webp" srcset="assets/img/socio-joao-pocibom-480.webp 480w, assets/img/socio-joao-pocibom.webp 800w" sizes="(max-width: 640px) 92vw, 520px" alt="Dr. João Pocibom Neto, advogado sócio" class="lawyer__photo" width="800" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/img/logo-ap-400.webp" alt="" class="lawyer__seal" width="400" height="227" loading="lazy" decoding="async" />
               <span class="lawyer__corner lawyer__corner--tl"></span>
               <span class="lawyer__corner lawyer__corner--br"></span>
             </div>
@@ -563,7 +571,7 @@
               <label class="pick__opt"><input type="radio" name="adv" value="5518996407956" /><span>Dr. João Pocibom Neto</span></label>
             </fieldset>
 
-            <label class="consent"><input type="checkbox" id="f-lgpd" required /><span>Autorizo o uso dos meus dados apenas para retorno deste contato, conforme a LGPD.</span></label>
+            <label class="consent"><input type="checkbox" id="f-lgpd" required /><span>Autorizo o uso dos meus dados apenas para retorno deste contato, conforme a <a href="/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 
             <button type="submit" class="btn btn--gold btn--block magnetic"><span>Enviar pelo WhatsApp</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -583,7 +591,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__top">
-      <img src="assets/img/logo-full.png" alt="Altrão & Pocibom Advogados Associados" class="footer__logo" />
+      <img src="assets/img/logo-full-560.webp" alt="Altrão &amp; Pocibom Advogados Associados" class="footer__logo" width="560" height="344" loading="lazy" decoding="async" />
       <div class="footer__cols">
         <div>
           <h4>Navegação</h4>
@@ -604,7 +612,7 @@
     <div class="container footer__bottom">
       <div class="footer__copy">
         <p>© <span id="year"></span> Altrão &amp; Pocibom Advogados Associados. Todos os direitos reservados.</p>
-        <p class="footer__legal">Conteúdo de caráter exclusivamente informativo, em conformidade com o Provimento 205/2021 do CFOAB.</p>
+        <p class="footer__legal">Conteúdo de caráter exclusivamente informativo, em conformidade com o Provimento 205/2021 do CFOAB. <a href="/politica-de-privacidade">Política de Privacidade</a></p>
         <p class="footer__credit">Site desenvolvido por
           <a class="footer__credit-link" href="https://atalho.ia.br" target="_blank" rel="noopener" title="Conheça a Atalho IA" aria-label="Atalho IA: visitar o site (abre em nova aba)">
             <svg class="footer__credit-icon" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 88 V28 H90" fill="none" stroke="#8A97AB" stroke-width="9" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M30 88 L88 30" fill="none" stroke="#FF6A2B" stroke-width="14" stroke-linecap="round"/><path d="M60 28 H90 V58" fill="none" stroke="#FF6A2B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -645,6 +653,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=202612190026" defer></script>
+  <script src="assets/js/main.js?v=202612221658" defer></script>
 </body>
 </html>

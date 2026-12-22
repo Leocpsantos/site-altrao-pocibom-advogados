@@ -72,20 +72,39 @@
   }, 120);
   const BG = { sync: () => {} }; // preenchido pelo campo 3D de partículas
   let startTiltHook = () => {}; // preenchido pelo bloco do tilt do emblema
+  let finished = false;
   const finishLoad = () => {
+    if (finished) return;
+    finished = true;
     clearInterval(tick);
     if (bar) bar.style.width = '100%';
     setTimeout(() => {
       document.body.classList.remove('is-loading');
       document.body.classList.add('loaded');
+      // tudo do início entra junto com a página, sem depender de rolagem (o botão principal não pode ficar escondido)
+      $$('.hero .reveal-up').forEach((el) => el.classList.add('is-in'));
       remeasure(); // a barra de rolagem pode surgir quando o preloader sai
       BG.sync();
       startTiltHook();
     }, reduceMotion ? 0 : 450);
   };
-  if (document.readyState === 'complete') finishLoad();
-  else window.addEventListener('load', finishLoad);
-  setTimeout(finishLoad, 4000); // fallback
+  // a tela de abertura sai quando o início está pronto (fontes + monograma), sem esperar as imagens do resto da página
+  const fontCss = $('#fontes');
+  const cssReady = new Promise((ok) => {
+    if (!fontCss || fontCss.media !== 'print') return ok();
+    fontCss.addEventListener('load', ok);
+    fontCss.addEventListener('error', ok);
+  });
+  const fontsReady = cssReady.then(() => document.fonts && Promise.all([
+    document.fonts.load('500 48px "Cormorant Garamond"'),
+    document.fonts.load('italic 500 48px "Cormorant Garamond"'),
+    document.fonts.load('400 16px "Manrope"'),
+    document.fonts.load('400 12px "Cinzel"'),
+  ])).catch(() => {});
+  const mark = $('.emblem__logo');
+  const markReady = mark && mark.decode ? mark.decode().catch(() => {}) : Promise.resolve();
+  Promise.all([fontsReady, markReady]).then(finishLoad);
+  setTimeout(finishLoad, 3000); // conexão muito lenta: abre mesmo assim
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
